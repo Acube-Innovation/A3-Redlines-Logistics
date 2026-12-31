@@ -170,7 +170,7 @@
    "label": "Per-service Tax Templates (optional overrides)"
   },
   {
-   "description": "Optional. Leave blank to inherit the bench default (UAE VAT 5% - RLI). Set a zero-rated template here for export air freight if required.",
+   "description": "Optional. Leave blank to inherit the bench default (UAE VAT 5% of the company). Set a zero-rated template here for export air freight if required.",
    "fieldname": "air_tax_template",
    "fieldtype": "Link",
    "label": "Air Tax Template",

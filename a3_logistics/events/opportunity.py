@@ -25,7 +25,8 @@ non-logistics row. after_install seeds the group + default Items accordingly.
 import frappe
 from frappe.utils import cint, flt
 
-DEFAULT_TAX_TEMPLATE = "UAE VAT 5% - RLI"
+from a3_trip_management.utils.company import vat_template
+
 DEFAULT_ITEM_GROUP = "Logistics Services"
 
 # booking_type string values handled natively by a3_trip_management — never managed here.
@@ -66,7 +67,7 @@ def _default_tax_template(service_key=None):
 		override = (s.get(f"{service_key}_tax_template") or "").strip()
 		if override:
 			return override
-	return DEFAULT_TAX_TEMPLATE
+	return vat_template()
 
 
 def _line(item, qty, amount, rate, tax_template=None):
@@ -212,7 +213,7 @@ def append_logistics_line_items(doc, method=None):
 		doc.append("opportunity_line_item", r)
 	for row in new_rows:
 		if not row.get("tax_template"):
-			row["tax_template"] = DEFAULT_TAX_TEMPLATE
+			row["tax_template"] = vat_template(doc.company)
 		doc.append("opportunity_line_item", row)
 
 	_recompute_totals(doc)
